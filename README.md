@@ -17,15 +17,12 @@ I built it in July 2026 for the AMD Developer Hackathon (ACT II, Track 1). Only 
 ## How it works
 
 ```mermaid
-flowchart TB
-    T[Task] --> D{"Exact match for<br/>a plain-code handler?"}
-    D -->|yes| R[(results.json)]
-    D -->|no| C["Local model names<br/>one of 8 categories"]
-    C --> S["Local model answers"]
-    S --> V{"Check passes?"}
-    V -->|yes| R
-    V -->|no, repair left| S
-    V -->|no| P["One call to<br/>the paid model"]
+flowchart LR
+    T[Task] --> D["1. Plain code"]
+    D -->|no match| S["2. Local model<br/>answer, check, repair"]
+    S -->|check fails| P["3. Paid model<br/>one call"]
+    D -->|match| R[(results.json)]
+    S -->|check passes| R
     P --> R
 ```
 
